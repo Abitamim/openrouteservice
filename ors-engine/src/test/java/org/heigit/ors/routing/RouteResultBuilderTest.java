@@ -53,6 +53,34 @@ class RouteResultBuilderTest {
     }
 
     @Test
+    void usesEachPathsExtrasWhenFewerAlternativesAreReturnedThanRequested() throws Exception {
+        GHResponse response = constructResponse(request1);
+        response.add(constructResponse(request1).getBest());
+        RouteExtraInfo first = new RouteExtraInfo(OSM_ID);
+        RouteExtraInfo second = new RouteExtraInfo(OSM_ID);
+
+        RouteResult[] routes = builder.createRouteResults(List.of(response), request1,
+                new List[]{List.of(first), List.of(second), null});
+
+        assertEquals(2, routes.length);
+        assertSame(first, routes[0].getExtraInfo().getFirst());
+        assertSame(second, routes[1].getExtraInfo().getFirst());
+    }
+
+    @Test
+    void sharesSingleExtrasListAcrossPaths() throws Exception {
+        GHResponse response = constructResponse(request1);
+        response.add(constructResponse(request1).getBest());
+        RouteExtraInfo shared = new RouteExtraInfo(OSM_ID);
+
+        RouteResult[] routes = builder.createRouteResults(List.of(response), request1, new List[]{List.of(shared)});
+
+        assertEquals(2, routes.length);
+        assertSame(shared, routes[0].getExtraInfo().getFirst());
+        assertSame(shared, routes[1].getExtraInfo().getFirst());
+    }
+
+    @Test
     void directRouteTest() {
         GHRequest ghRequest = new GHRequest(49.41281601436809, 8.686215877532959, 49.410163456220076, 8.687160015106201);
         GHResponse ghResponse = builder.constructFreeHandRoute(ghRequest);

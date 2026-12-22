@@ -162,7 +162,8 @@ public class RouteResultBuilder {
 
         int pathIndex = 0;
         for (ResponsePath path : response.getAll()) {
-            List<RouteExtraInfo> extraList = extras.length == response.getAll().size() ? extras[pathIndex] : extras[0];
+            // Extras are allocated for the requested alternatives, but fewer paths may be returned.
+            List<RouteExtraInfo> extraList = extras.length >= resultSet.length ? extras[pathIndex] : extras[0];
             RouteResult result = createInitialRouteResult(request, extraList);
 
             handleResponseWarnings(result, response);

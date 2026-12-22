@@ -36,6 +36,7 @@ Releasing is documented in RELEASE.md
 ### Removed
 
 ### Fixed
+- keep each alternative route’s own extra information when fewer routes are returned than requested ([#2475](https://github.com/GIScience/openrouteservice/issues/2475))
 
 ### Security
 
